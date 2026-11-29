@@ -21,6 +21,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/muaz-ramzi-a748a4234',
   linkedinUser: 'muaz ramzi',
   resume: 'Muhammad Muaz Ramzi bin Mohamad Ramzi - Resume.pdf', // EDIT: drop resume.pdf in /public
+  // Preview images of the PDF above. Regenerate with: python scripts/render-resume.py
+  resumePages: ['/resume/page-1.webp', '/resume/page-2.webp'],
   formspree: 'https://formspree.io/f/xgojvozg', // contact form endpoint
 }
 

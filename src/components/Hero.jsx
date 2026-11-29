@@ -1,7 +1,9 @@
+import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Download, MessageSquare, Code2 } from 'lucide-react'
+import { Eye, MessageSquare, Code2 } from 'lucide-react'
 import { profile, heroStats } from '../data.js'
 import { CountUp } from './ui.jsx'
+import ResumeModal from './ResumeModal.jsx'
 
 const stagger = {
   hidden: {},
@@ -13,8 +15,12 @@ const item = {
 }
 
 export default function Hero() {
+  const [resumeOpen, setResumeOpen] = useState(false)
+  const closeResume = useCallback(() => setResumeOpen(false), [])
+
   return (
-    <section id="home" className="relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
+    <>
+    <section id="home"className="relative flex min-h-[100svh] items-center overflow-hidden pt-[72px]">
       {/* Animated background */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <div
@@ -72,9 +78,9 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap gap-3.5">
-            <a href={profile.resume} download className="btn btn-primary">
-              <Download size={17} /> Download Resume
-            </a>
+            <button type="button" onClick={() => setResumeOpen(true)} className="btn btn-primary">
+              <Eye size={17} /> View Resume
+            </button>
             <a href="#contact" className="btn btn-ghost">
               <MessageSquare size={17} /> Contact Me
             </a>
@@ -117,5 +123,9 @@ export default function Hero() {
         </motion.div>
       </div>
     </section>
+
+    {/* Outside the section so the hero's stacking context cannot put it under the navbar */}
+    <ResumeModal open={resumeOpen} onClose={closeResume} />
+    </>
   )
 }
