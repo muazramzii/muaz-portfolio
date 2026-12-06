@@ -67,7 +67,7 @@ export default function Contact() {
   })
 
   return (
-    <section id="contact" className="section bg-soft">
+    <section id="contact" className="section">
       <div className="container-x">
         <div className="mx-auto mb-13 max-w-[640px] text-center" style={{ marginBottom: 52 }}>
           <Reveal><span className="eyebrow" style={{ display: 'inline-flex' }}>07 — Contact</span></Reveal>
