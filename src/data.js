@@ -56,11 +56,11 @@ export const education = [
 ]
 
 export const skills = [
-  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma'] },
+  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma', 'Ruby', 'Django', 'Laravel'] },
   { icon: 'Database', title: 'Database Management', note: '// data & design', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'SQL', 'Supabase', 'Firebase', 'ERD / Normalization'] },
   { icon: 'Smartphone', title: 'Frontend & Mobile', note: '// interfaces & apps', items: ['React', 'Redux', 'Next.js', 'CoreUI Pro', 'SCSS', 'Tailwind', 'HTML5', 'CSS3', 'Flutter'] },
   { icon: 'Code2', title: 'Programming Languages', note: '// day to day', items: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Java', 'C++', 'Dart'] },
-  { icon: 'Wrench', title: 'Development Tools', note: '// build & maintain', items: ['Git', 'GitHub', 'Docker', 'GitLab CI/CD', 'Puppeteer', 'VS Code', 'Vite', 'XAMPP', 'Hostinger', 'Railway'] },
+  { icon: 'Wrench', title: 'Development Tools', note: '// build & maintain', items: ['Git', 'GitHub', 'Docker', 'GitLab CI/CD', 'Puppeteer', 'VS Code', 'Vite', 'XAMPP', 'Hostinger', 'Railway', 'Cloudflare'] },
   { icon: 'BrainCircuit', title: 'Data & AI', note: '// analytics & applied ML', items: ['Power BI', 'SAS Viya', 'Classification', 'Model Eval', 'OpenAI GPT-4o'] },
 ]
 
