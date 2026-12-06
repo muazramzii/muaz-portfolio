@@ -6,7 +6,7 @@ import {
   ChevronDown, ExternalLink,
 } from 'lucide-react'
 import { certificationGroups } from '../data.js'
-import { Reveal } from './ui.jsx'
+import { Reveal, Portrait } from './ui.jsx'
 
 const ICONS = {
   Sparkles, ShieldCheck, TrendingUp, Scale, MessageSquareText, Zap, BrainCircuit, BarChart3,
@@ -97,7 +97,7 @@ function Group({ group, defaultOpen }) {
             transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <ul className="grid gap-3 px-5 pb-5 sm:grid-cols-2 sm:px-6 sm:pb-6 lg:grid-cols-3">
+            <ul className="grid gap-3 px-5 pb-5 sm:grid-cols-2 sm:px-6 sm:pb-6 md:grid-cols-1 lg:grid-cols-2">
               {group.items.map((cert) => <CertCard key={cert.title} cert={cert} />)}
             </ul>
           </motion.div>
@@ -114,27 +114,45 @@ export default function Certifications() {
   return (
     <section id="certifications" className="section bg-soft">
       <div className="container-x">
-        <div className="mb-13 max-w-[680px]" style={{ marginBottom: 40 }}>
-          <Reveal><span className="eyebrow">06 — Learning</span></Reveal>
-          <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Certifications & professional learning</h2></Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-3.5 text-[1.05rem] text-muted">
-              Continuous learning and professional development across artificial intelligence, cybersecurity, machine learning and mobile application development.
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-5 font-mono text-[0.78rem] text-muted">
-              <span className="text-accent">{total}</span> certifications · <span className="text-accent">{issuers.length}</span> providers ({issuers.join(', ')})
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="grid gap-[18px]">
-          {certificationGroups.map((group, i) => (
-            <Reveal key={group.id} delay={i * 0.07}>
-              <Group group={group} defaultOpen={wide || i === 0} />
+        {/* Desktop and tablet: content left (60%), portrait right (40%). Phones: heading, portrait, then cards. */}
+        <div className="grid items-start gap-x-10 gap-y-9 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="md:col-start-1 md:row-start-1">
+            <Reveal><span className="eyebrow">06 — Professional Development</span></Reveal>
+            <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Certifications & Learning</h2></Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-3.5 text-[1.05rem] text-muted">
+                Continuous learning across artificial intelligence, cybersecurity, machine learning and mobile application development.
+              </p>
             </Reveal>
-          ))}
+            <Reveal delay={0.15}>
+              <p className="mt-5 font-mono text-[0.78rem] text-muted">
+                <span className="text-accent">{total}</span> certifications · <span className="text-accent">{issuers.length}</span> providers ({issuers.join(', ')})
+              </p>
+            </Reveal>
+          </div>
+
+          <div
+            className="md:sticky md:col-start-2 md:row-span-2 md:row-start-1 md:self-start"
+            style={{ top: 'max(96px, calc(50vh - min(35vh, 320px)))' }}
+          >
+            <Portrait
+              src="/images/profile/muaz-certifications.webp"
+              alt="Muaz Ramzi seated on a block with a tablet and stylus"
+              width={598}
+              height={1333}
+              side="right"
+              className="w-full"
+              imgClassName="w-auto max-w-full max-h-[400px] object-contain md:max-h-[min(70vh,640px)]"
+            />
+          </div>
+
+          <div className="grid gap-[18px] md:col-start-1 md:row-start-2">
+            {certificationGroups.map((group, i) => (
+              <Reveal key={group.id} delay={i * 0.07}>
+                <Group group={group} defaultOpen={wide || i === 0} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

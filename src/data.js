@@ -481,7 +481,7 @@ export const certificationGroups = [
   {
     id: 'mobile',
     icon: 'Smartphone',
-    title: 'Mobile Application Development & Testing',
+    title: 'Mobile Development & Testing',
     items: [
       { icon: 'ClipboardCheck', title: 'Final Exam: Building Mobile Apps with Flutter', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152634619' },
       { icon: 'Smartphone', title: 'Mobile Development', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152639278' },
