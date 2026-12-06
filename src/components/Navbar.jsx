@@ -9,6 +9,7 @@ const links = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'achievements', label: 'Awards' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -59,14 +60,14 @@ export default function Navbar() {
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
-                className="relative rounded-[10px] px-3.5 py-2 text-[0.9rem] font-medium transition-colors duration-200"
+                className="relative rounded-[10px] px-2 py-2 text-[0.9rem] font-medium transition-colors duration-200 lg:px-3.5"
                 style={{ color: active === l.id ? 'var(--text-strong)' : 'var(--muted)' }}
               >
                 {l.label}
                 {active === l.id && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute inset-x-3.5 bottom-0.5 h-0.5 rounded-full"
+                    className="absolute inset-x-2 bottom-0.5 h-0.5 rounded-full lg:inset-x-3.5"
                     style={{ background: 'var(--gradient)' }}
                   />
                 )}
@@ -96,7 +97,8 @@ export default function Navbar() {
             </AnimatePresence>
           </button>
 
-          <a href="#contact" className="btn btn-primary hidden sm:inline-flex" style={{ padding: '10px 18px' }}>
+          {/* Hidden on tablets: the nav already has Contact and the row is full there */}
+          <a href="#contact" className="btn btn-primary hidden whitespace-nowrap sm:inline-flex md:hidden lg:inline-flex" style={{ padding: '10px 18px' }}>
             Let's talk
           </a>
 
