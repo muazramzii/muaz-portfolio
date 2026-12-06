@@ -70,7 +70,7 @@ export default function Contact() {
     <section id="contact" className="section bg-soft">
       <div className="container-x">
         <div className="mx-auto mb-13 max-w-[640px] text-center" style={{ marginBottom: 52 }}>
-          <Reveal><span className="eyebrow" style={{ display: 'inline-flex' }}>06 — Contact</span></Reveal>
+          <Reveal><span className="eyebrow" style={{ display: 'inline-flex' }}>07 — Contact</span></Reveal>
           <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Let's build something</h2></Reveal>
           <Reveal delay={0.1}><p className="mt-3.5 text-[1.05rem] text-muted">Open to full-time roles, recruiter enquiries and relevant collaborations.</p></Reveal>
         </div>

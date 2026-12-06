@@ -399,8 +399,99 @@ export const filters = [
   { key: 'academic', label: 'Academic' },
 ]
 
-export const certifications = [
-  { icon: 'Award', title: "Dean's List Recognition", issuer: 'UTHM · FSKTM', desc: 'Awarded for academic performance during the undergraduate programme.' },
-  { icon: 'CheckCircle2', title: 'ARAMS Deployed', issuer: 'Live · arams.site', desc: 'Solo-built a full research monitoring system and deployed it to a live server.' },
-  { icon: 'Award', title: 'Diploma — First Class Honours', issuer: 'Politeknik Ungku Omar', desc: 'Completed the Diploma in Information Technology (Technology Digital) with First Class Honours.' },
+// Achievements & milestones. `category` is the label shown on each card; `icon` is a lucide icon name.
+export const achievements = [
+  {
+    icon: 'Award',
+    category: 'Academic Achievement',
+    title: "Dean's List Recognition",
+    org: 'Universiti Tun Hussein Onn Malaysia (UTHM) · Faculty of Computer Science and Information Technology (FSKTM)',
+    meta: ['Semester 2023/2024'],
+    desc: 'Recognised for academic performance during my undergraduate studies.',
+  },
+  {
+    icon: 'GraduationCap',
+    category: 'Academic Achievement',
+    title: 'Diploma – First Class Honours',
+    org: 'Politeknik Ungku Omar',
+    meta: ['Diploma in Information Technology (Technology Digital)', 'CGPA 3.73'],
+    desc: 'Successfully completed my diploma with First Class Honours, achieving a CGPA of 3.73.',
+  },
+  {
+    icon: 'Rocket',
+    category: 'Project Milestone',
+    title: 'ARAMS Deployed',
+    org: 'Academic Research Analytics and Monitoring System (ARAMS)',
+    meta: ['Final Year Project', 'UTHM'],
+    desc: 'Independently developed and deployed a web-based academic research analytics and monitoring system for UTHM. The platform centralises research data management, validation, KPI monitoring, analytics dashboards and report generation.',
+    impact: 'Automated research data management and report generation, helping reduce MYRA report preparation time by approximately 30%.',
+    link: { label: 'arams.site', href: 'https://arams.site' },
+  },
+  {
+    icon: 'Code2',
+    category: 'Technical Competition',
+    title: 'TOP CODERS Malaysia Coding Challenge 2025',
+    org: 'Supported by Malaysia Digital Economy Corporation (MDEC)',
+    meta: ['University Level', 'Certificate of Participation'],
+    desc: 'Participated in the TOP CODERS Malaysia Coding Challenge 2025 at university level, demonstrating programming knowledge and problem-solving skills.',
+  },
+  {
+    icon: 'Zap',
+    category: 'Hackathon',
+    title: 'UM National Deep Tech Challenge Hackathon 2026',
+    org: 'Project: NutriScan Clinical',
+    meta: ['Frontend Developer', '48-hour build'],
+    desc: 'Participated in a team-based hackathon to develop NutriScan Clinical, an AI-powered hospital meal monitoring system. Contributed to frontend development, responsive user interfaces and system integration during an intensive 48-hour development cycle.',
+  },
+  {
+    icon: 'Users',
+    category: 'Leadership & University Activities',
+    title: 'Minggu Haluan Siswa (MHS) Programme',
+    org: 'Universiti Tun Hussein Onn Malaysia (UTHM)',
+    meta: ['Facilitator', 'September 2025'],
+    desc: "Served as a facilitator for the university's student orientation programme, supporting first-year students through organised activities, engagement and guidance while developing leadership, communication and teamwork skills.",
+  },
+]
+
+// Certifications, grouped for the accordion. No verified credential URLs were supplied,
+// so only credential IDs are shown. Add `url` to an item to render a "View credential" link.
+export const certificationGroups = [
+  {
+    id: 'ai',
+    icon: 'Sparkles',
+    title: 'Artificial Intelligence & Productivity',
+    items: [
+      { icon: 'Sparkles', title: 'Google AI Essentials', issuer: 'Google', date: 'May 2026', credentialId: 'E3MUXMKGAQHY' },
+      { icon: 'ShieldCheck', title: 'Foundations of Cybersecurity', issuer: 'Google', date: 'May 2026', credentialId: 'Q3IZVZC54SIM' },
+      { icon: 'TrendingUp', title: 'Stay Ahead of the AI Curve', issuer: 'Google', date: 'May 2026', credentialId: '9F2NJP0BDO5P' },
+      { icon: 'Scale', title: 'Use AI Responsibly', issuer: 'Google', date: 'May 2026', credentialId: 'UTSSXOYNJGUM' },
+      { icon: 'MessageSquareText', title: 'Discover the Art of Prompting', issuer: 'Google', date: 'May 2026', credentialId: '9WB58FLURZHH' },
+      { icon: 'Zap', title: 'Maximize Productivity With AI Tools', issuer: 'Google', date: 'May 2026', credentialId: '85T1AXIOHDUX' },
+      { icon: 'BrainCircuit', title: 'Introduction to AI', issuer: 'Google', date: 'May 2026', credentialId: 'R5891WMZU45L' },
+    ],
+  },
+  {
+    id: 'ml',
+    icon: 'BarChart3',
+    title: 'Machine Learning',
+    items: [
+      { icon: 'BarChart3', title: 'Machine Learning Using SAS Viya', issuer: 'SAS', date: 'April 2026' },
+    ],
+  },
+  {
+    id: 'mobile',
+    icon: 'Smartphone',
+    title: 'Mobile Application Development & Testing',
+    items: [
+      { icon: 'ClipboardCheck', title: 'Final Exam: Building Mobile Apps with Flutter', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152634619' },
+      { icon: 'Smartphone', title: 'Mobile Development', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152639278' },
+      { icon: 'Layers', title: 'Track2: Building Mobile App with Flutter', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152639279' },
+      { icon: 'Bug', title: 'Mobile Testing Tools and Best Practices', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152707474' },
+      { icon: 'Globe', title: 'Flutter and Backends: Connecting to Remote Backends Using HTTP Requests', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152287125' },
+      { icon: 'HardDrive', title: 'Flutter and Backends: Persisting Data on the Local Device', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152358127' },
+      { icon: 'Flame', title: 'Flutter and Backends: Integrating Flutter with Google Firebase', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152634410' },
+      { icon: 'Hand', title: 'Forms and Animations with Flutter: Detecting & Handling Gestures', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152137407' },
+      { icon: 'Clapperboard', title: 'Forms and Animations with Flutter: Implementing & Configuring Animations', issuer: 'Skillsoft', date: 'June 2025', credentialId: '152192719' },
+    ],
+  },
 ]
