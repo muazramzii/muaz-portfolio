@@ -408,7 +408,7 @@ export const projects = [
       'Download the finished result as a PNG',
     ],
     live: 'https://polaroid.kisahkitadigital.com',
-    repo: '',
+    repo: 'https://github.com/muazramzii/polaroid-booth',
   },
 ]
 
