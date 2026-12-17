@@ -389,6 +389,27 @@ export const projects = [
     live: '',
     repo: 'https://github.com/muazramzii/lyricsdock',
   },
+  {
+    id: 'polaroid',
+    label: 'PB',
+    cats: ['web'],
+    catLabel: 'Web App',
+    img: '/projects/polaroid/cover.jpg',
+    imgPosition: 'center',
+    title: 'Polaroid Booth',
+    short: 'A browser photo booth: pick a frame, take or upload photos, edit them and download.',
+    desc: 'A photo booth that runs entirely in the browser. You choose one of 59 frames, take photos with the camera or upload your own, decorate the result and download it as an image.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Canvas API', 'Camera API'],
+    features: [
+      '59 frames, including multi-photo layouts',
+      'Camera capture with a 3, 5 or 8 second timer and camera switching, or photo upload',
+      'Eight photo filters, processed pixel by pixel so they also work in Safari on iPhone',
+      'Draggable text with font, colour and size options, plus a date stamp',
+      'Download the finished result as a PNG',
+    ],
+    live: 'https://polaroid.kisahkitadigital.com',
+    repo: '',
+  },
 ]
 
 export const filters = [
