@@ -27,7 +27,7 @@ export const profile = {
 }
 
 export const heroStats = [
-  { value: 15, suffix: '+', label: 'Projects built' },
+  { value: 20, suffix: '+', label: 'Projects built' },
   { value: 3, label: 'Development areas' },
   { value: 1, label: 'Industry internship' },
 ]
