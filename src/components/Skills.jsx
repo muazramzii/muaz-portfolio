@@ -7,15 +7,15 @@ import { Reveal, Portrait } from './ui.jsx'
 export default function Skills() {
   return (
     <section id="skills" className="section bg-soft">
-      <div className="container-x">
+      <div className="container-x xl:max-w-[1400px]">
         <div className="mb-13 max-w-[640px]" style={{ marginBottom: 52 }}>
           <Reveal><span className="eyebrow">02 — Skills</span></Reveal>
           <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">The stack I build with</h2></Reveal>
           <Reveal delay={0.1}><p className="mt-3.5 text-[1.05rem] text-muted">Technologies I've used in my projects and studies, grouped by area.</p></Reveal>
         </div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] lg:gap-10">
-        <div className="grid gap-[18px] sm:grid-cols-2">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="grid gap-[18px] sm:grid-cols-2 xl:grid-cols-3">
           {skills.map((cat, i) => {
             const Icon = ICONS[cat.icon] || Code2
             return (
