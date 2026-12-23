@@ -4,7 +4,7 @@ import { Reveal } from './ui.jsx'
 
 export default function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section border-t" style={{ borderColor: 'var(--border-strong)' }}>
       <div className="container-x grid items-start gap-14 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <Reveal><span className="eyebrow">01 — About</span></Reveal>
