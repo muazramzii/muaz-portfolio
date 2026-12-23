@@ -97,7 +97,7 @@ function Group({ group, defaultOpen }) {
             transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <ul className="grid gap-3 px-5 pb-5 sm:grid-cols-2 sm:px-6 sm:pb-6 md:grid-cols-1 lg:grid-cols-2">
+            <ul className="grid gap-3 px-5 pb-5 sm:grid-cols-2 sm:px-6 sm:pb-6 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
               {group.items.map((cert) => <CertCard key={cert.title} cert={cert} />)}
             </ul>
           </motion.div>
@@ -113,9 +113,10 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="section bg-soft">
-      <div className="container-x">
+      {/* Wider than other sections on large screens: content further left, portrait further right, three cards a row */}
+      <div className="container-x xl:max-w-[1400px]">
         {/* Desktop and tablet: content left (60%), portrait right (40%). Phones: heading, portrait, then cards. */}
-        <div className="grid items-start gap-x-10 gap-y-9 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid items-start gap-x-10 gap-y-9 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="md:col-start-1 md:row-start-1">
             <Reveal><span className="eyebrow">06 — Professional Development</span></Reveal>
             <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Certifications & Learning</h2></Reveal>
