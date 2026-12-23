@@ -20,8 +20,11 @@ export default function Projects() {
           <Reveal delay={0.05}><h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Projects I've built</h2></Reveal>
           <Reveal delay={0.1}><p className="mt-3.5 text-[1.05rem] text-muted">A mix of deployed apps, academic builds and personal projects. Click any card for the full breakdown.</p></Reveal>
         </div>
+      </div>
 
-        <div className="grid items-start gap-10 md:grid-cols-[190px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[minmax(0,0.6fr)_minmax(0,1fr)] lg:gap-10">
+      {/* Wider than the other sections on large screens, so the portrait sits further left and three cards fit a row */}
+      <div className="container-x xl:max-w-[1400px]">
+        <div className="grid items-start gap-10 md:grid-cols-[190px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[240px_minmax(0,1fr)]">
         <div className="md:sticky md:top-28">
           <Portrait
             src="/images/profile/muaz-projects.png"
@@ -30,7 +33,7 @@ export default function Projects() {
             height={1502}
             side="left"
             className="w-full"
-            justify="justify-center md:justify-end"
+            justify="justify-center"
             imgClassName="w-auto max-h-[400px] md:max-h-[min(calc(100vh-9rem),620px)] lg:max-h-[min(calc(100vh-9rem),760px)]"
           />
         </div>
@@ -55,7 +58,7 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <motion.div layout className="grid gap-[22px] sm:grid-cols-2">
+        <motion.div layout className="grid gap-[22px] sm:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((p, i) => (
               <motion.article
