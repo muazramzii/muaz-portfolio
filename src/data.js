@@ -56,10 +56,10 @@ export const education = [
 ]
 
 export const skills = [
-  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma', 'Ruby', 'Django', 'Laravel'] },
-  { icon: 'Database', title: 'Database Management', note: '// data & design', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'SQL', 'Supabase', 'Firebase', 'ERD / Normalization'] },
+  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma', 'Ruby', 'Django', 'Laravel', 'ASP.NET Core'] },
+  { icon: 'Database', title: 'Database Management', note: '// data & design', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'SQL Server', 'SQL', 'Supabase', 'Firebase', 'ERD / Normalization'] },
   { icon: 'Smartphone', title: 'Frontend & Mobile', note: '// interfaces & apps', items: ['React', 'Redux', 'Next.js', 'CoreUI Pro', 'SCSS', 'Tailwind', 'HTML5', 'CSS3', 'Flutter'] },
-  { icon: 'Code2', title: 'Programming Languages', note: '// day to day', items: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Java', 'C++', 'Dart'] },
+  { icon: 'Code2', title: 'Programming Languages', note: '// day to day', items: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Java', 'C#', 'C++', 'Dart'] },
   { icon: 'Wrench', title: 'Development Tools', note: '// build & maintain', items: ['Git', 'GitHub', 'Docker', 'GitLab CI/CD', 'Puppeteer', 'VS Code', 'Vite', 'XAMPP', 'Hostinger', 'Railway', 'Cloudflare'] },
   { icon: 'BrainCircuit', title: 'Data & AI', note: '// analytics & applied ML', items: ['Power BI', 'SAS Viya', 'Classification', 'Model Eval', 'OpenAI GPT-4o'] },
 ]
@@ -139,6 +139,27 @@ export const projects = [
     ],
     live: 'https://arams.site',
     repo: 'https://github.com/muazramzii/arams',
+  },
+  {
+    id: 'buytrail',
+    label: 'BT',
+    cats: ['web'],
+    catLabel: 'Web Development',
+    title: 'BuyTrail',
+    img: '/projects/buytrail/dashboard.jpg',
+    short: 'A procure-to-pay system that takes a company purchase from request to payment, built with ASP.NET Core and React.',
+    desc: 'BuyTrail runs the purchases of one company with several departments: request, approval, budget, quotation, award, purchase order, delivery, invoice match and payment. Every amount is checked against a budget ledger and every step is recorded. Payments are recorded by hand; no bank transfer is made.',
+    tech: ['ASP.NET Core 10', 'C#', 'SQL Server', 'Entity Framework Core', 'React', 'TypeScript', 'Tailwind CSS', 'SignalR', 'Docker'],
+    features: [
+      'Separate roles for employees, managers, finance, procurement, receiving, auditors, admins and suppliers',
+      'Budget ledger with row locking, so money cannot be reserved twice',
+      'Three-way match between order, delivery and invoice that blocks overbilled invoices',
+      'Sealed supplier quotations, side-by-side scoring and purchase order PDFs',
+      'Audit trail, live notifications and reports with CSV export',
+      'Domain, integration, web and browser tests run in CI',
+    ],
+    live: '',
+    repo: 'https://github.com/muazramzii/BuyTrail',
   },
   {
     id: 'arams2',
