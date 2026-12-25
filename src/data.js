@@ -56,7 +56,7 @@ export const education = [
 ]
 
 export const skills = [
-  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma', 'Ruby', 'Django', 'Laravel', 'ASP.NET Core'] },
+  { icon: 'Server', title: 'Backend & API Development', note: '// logic & APIs', items: ['Node.js', 'LoopBack 4', 'Express.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT Auth', 'Prisma', 'Ruby', 'Ruby on Rails', 'Django', 'Laravel', 'ASP.NET Core'] },
   { icon: 'Database', title: 'Database Management', note: '// data & design', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'SQL Server', 'SQL', 'Supabase', 'Firebase', 'ERD / Normalization'] },
   { icon: 'Smartphone', title: 'Frontend & Mobile', note: '// interfaces & apps', items: ['React', 'Redux', 'Next.js', 'Three.js', 'CoreUI Pro', 'SCSS', 'Tailwind', 'HTML5', 'CSS3', 'Flutter'] },
   { icon: 'Code2', title: 'Programming Languages', note: '// day to day', items: ['JavaScript', 'TypeScript', 'PHP', 'Python', 'Java', 'C#', 'C++', 'Dart'] },
@@ -160,6 +160,29 @@ export const projects = [
     ],
     live: '',
     repo: 'https://github.com/muazramzii/BuyTrail',
+  },
+  {
+    id: 'featuregate',
+    label: 'FG',
+    cats: ['web'],
+    catLabel: 'Web Development',
+    title: 'FeatureGate',
+    img: '/projects/featuregate/card.jpg',
+    imgPosition: 'center',
+    short: 'A self-hosted feature flag service that releases features step by step, built with Ruby on Rails and PostgreSQL.',
+    desc: 'FeatureGate separates deploying code from releasing a feature. Teams turn a feature on for chosen customers, raise the release in steps, have a second person approve production changes, and switch it off again without deploying. If the new code fails clearly more often than the old, the rollout stops by itself.',
+    tech: ['Ruby on Rails 8', 'Ruby', 'PostgreSQL', 'Hotwire', 'Tailwind CSS', 'TypeScript', 'Docker', 'RSpec'],
+    features: [
+      'Boolean, text, number and JSON flags across development, staging and production',
+      'Targeting rules, reusable segments and percentage rollouts, with a tester that explains each decision',
+      'Change requests that show exact differences and need approval from a second person',
+      'Automatic brake, kill switch and rollback to an earlier version',
+      'Evaluation API described with OpenAPI, plus Ruby and TypeScript server SDKs',
+      'Six roles, scoped API keys and a searchable audit log',
+    ],
+    note: 'Private repository',
+    live: '',
+    repo: '',
   },
   {
     id: 'pcacademy',
