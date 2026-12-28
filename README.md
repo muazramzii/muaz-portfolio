@@ -26,9 +26,8 @@ npm run preview  # preview the production build
   and place `profile.jpg` in `public/`.
 - **Project thumbnails:** swap the `<Thumb />` placeholders (in `src/components/Projects.jsx`
   and `ProjectModal.jsx`) for real screenshots if you want.
-- **Contact form:** currently validates client-side only. To actually receive messages,
-  connect a backend (Formspree, Web3Forms, or your own API) where the `NOTE:` comment is
-  in `src/components/Contact.jsx`.
+- **Contact form:** posts to Formspree (`profile.formspree` in `src/data.js`). Messages go to
+  the email on your Formspree account; check the form's Submissions and Spam tabs if one is missing.
 - **Colors / theme:** CSS variables in `src/index.css` (`html[data-theme='dark']` / `light`).
 
 ## Project structure
