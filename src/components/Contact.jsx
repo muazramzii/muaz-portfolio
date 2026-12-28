@@ -19,6 +19,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({})
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState(null) // 'success' | 'error'
+  const [errorDetail, setErrorDetail] = useState('')
 
   const set = (k) => (e) => {
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -36,6 +37,8 @@ export default function Contact() {
 
     setSending(true)
     setStatus(null)
+    setErrorDetail('')
+    let ok = false
     try {
       const res = await fetch(profile.formspree, {
         method: 'POST',
@@ -49,20 +52,25 @@ export default function Contact() {
         }),
       })
       if (res.ok) {
+        ok = true
         setForm({ name: '', email: '', message: '' })
         setStatus('success')
       } else {
-        // Formspree explains rejections in the JSON body; log it so failures are easy to debug.
+        // Formspree explains rejections in the JSON body; show it so the real cause is visible.
         const data = await res.json().catch(() => null)
         console.error('Formspree rejected the submission', res.status, data)
+        const reason = data?.errors?.map((x) => x.message).filter(Boolean).join(' ') || data?.error
+        setErrorDetail(`Formspree said: ${reason || `HTTP ${res.status}`}`)
         setStatus('error')
       }
     } catch (err) {
+      // fetch only throws when the request never reached Formspree (offline, blocked network or ad blocker).
       console.error('Could not reach Formspree', err)
+      setErrorDetail("Couldn't reach the mail service. Your network or an ad blocker may be blocking formspree.io.")
       setStatus('error')
     } finally {
       setSending(false)
-      setTimeout(() => setStatus(null), 4500)
+      setTimeout(() => setStatus(null), ok ? 4500 : 12000)
     }
   }
 
@@ -159,6 +167,14 @@ export default function Contact() {
               <span className="block text-[0.8rem] text-muted">
                 {status === 'success' ? "Thanks — I'll get back to you soon." : 'Something went wrong. Try again or email me directly.'}
               </span>
+              {status === 'error' && errorDetail && (
+                <span className="mt-1 block max-w-[420px] text-[0.75rem]" style={{ color: '#f87171' }}>{errorDetail}</span>
+              )}
+              {status === 'error' && (
+                <a href={`mailto:${profile.email}`} className="pointer-events-auto mt-1 block text-[0.8rem] font-medium text-accent underline">
+                  {profile.email}
+                </a>
+              )}
             </div>
           </motion.div>
         )}
