@@ -38,7 +38,7 @@ export default function Contact() {
     try {
       const res = await fetch(profile.formspree, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name,
           email: form.email,
@@ -50,9 +50,13 @@ export default function Contact() {
         setForm({ name: '', email: '', message: '' })
         setStatus('success')
       } else {
+        // Formspree explains rejections in the JSON body; log it so failures are easy to debug.
+        const data = await res.json().catch(() => null)
+        console.error('Formspree rejected the submission', res.status, data)
         setStatus('error')
       }
-    } catch {
+    } catch (err) {
+      console.error('Could not reach Formspree', err)
       setStatus('error')
     } finally {
       setSending(false)
