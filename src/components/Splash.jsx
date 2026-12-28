@@ -13,7 +13,7 @@ export default function Splash() {
         }
       }}
       id="splash-root"
-      className="fixed inset-0 z-[9999] grid place-items-center"
+      className="pointer-events-none fixed inset-0 z-[9999] grid place-items-center"
       style={{ background: 'var(--bg)' }}
     >
       <div className="text-center">

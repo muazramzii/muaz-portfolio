@@ -15,6 +15,7 @@ const contactList = [
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [gotcha, setGotcha] = useState('') // honeypot: real visitors never fill this
   const [errors, setErrors] = useState({})
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState(null) // 'success' | 'error'
@@ -44,6 +45,7 @@ export default function Contact() {
           email: form.email,
           message: form.message,
           _subject: `Portfolio message from ${form.name}`,
+          _gotcha: gotcha,
         }),
       })
       if (res.ok) {
@@ -111,7 +113,10 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="card p-7" style={{ boxShadow: 'var(--shadow-soft)' }}>
+            <form onSubmit={submit} noValidate className="card p-7" style={{ boxShadow: 'var(--shadow-soft)' }}>
+              {/* Honeypot field for Formspree spam filtering; hidden from people and screen readers */}
+              <input type="text" name="_gotcha" value={gotcha} onChange={(e) => setGotcha(e.target.value)}
+                tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
               <div className="mb-[18px]">
                 <label htmlFor="name" className="mb-1.5 block text-[0.82rem] font-medium">Name</label>
                 <input id="name" value={form.name} onChange={set('name')} placeholder="Your name" autoComplete="name"
@@ -120,7 +125,7 @@ export default function Contact() {
               </div>
               <div className="mb-[18px]">
                 <label htmlFor="email" className="mb-1.5 block text-[0.82rem] font-medium">Email</label>
-                <input id="email" value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email"
+                <input id="email" type="email" inputMode="email" value={form.email} onChange={set('email')} placeholder="you@company.com" autoComplete="email"
                   className="w-full rounded-[11px] px-3.5 py-3 text-[0.95rem] outline-none transition-colors focus:border-[var(--accent)]" style={fieldStyle(errors.email)} />
                 {errors.email && <span className="mt-1.5 block text-[0.76rem]" style={{ color: '#f87171' }}>Please enter a valid email address.</span>}
               </div>
@@ -130,10 +135,10 @@ export default function Contact() {
                   className="w-full resize-y rounded-[11px] px-3.5 py-3 text-[0.95rem] outline-none transition-colors focus:border-[var(--accent)]" style={fieldStyle(errors.message)} />
                 {errors.message && <span className="mt-1.5 block text-[0.76rem]" style={{ color: '#f87171' }}>Please add a short message.</span>}
               </div>
-              <button onClick={submit} disabled={sending} className="btn btn-primary w-full justify-center" style={{ opacity: sending ? 0.7 : 1, cursor: sending ? 'wait' : 'pointer' }}>
+              <button type="submit" disabled={sending} className="btn btn-primary w-full justify-center" style={{ opacity: sending ? 0.7 : 1, cursor: sending ? 'wait' : 'pointer' }}>
                 {sending ? 'Sending…' : 'Send message'} {!sending && <Send size={16} />}
               </button>
-            </div>
+            </form>
           </Reveal>
         </div>
       </div>
@@ -145,7 +150,7 @@ export default function Contact() {
             animate={{ y: 0, x: '-50%', opacity: 1 }}
             exit={{ y: 120, x: '-50%', opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-            className="fixed bottom-7 left-1/2 z-[400] flex items-center gap-3 rounded-[14px] px-5 py-3.5"
+            className="pointer-events-none fixed bottom-7 left-1/2 z-[400] flex items-center gap-3 rounded-[14px] px-5 py-3.5"
             style={{ background: 'var(--surface)', border: `1px solid ${status === 'success' ? 'var(--accent)' : '#f87171'}`, boxShadow: '0 12px 34px rgba(0,0,0,0.18)' }}
           >
             {status === 'success' ? <CheckCircle2 size={20} className="text-accent" /> : <AlertCircle size={20} style={{ color: '#f87171' }} />}
