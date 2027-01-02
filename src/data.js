@@ -6,12 +6,11 @@ export const profile = {
   name: 'Muaz Ramzi',
   firstName: 'Muaz',
   lastName: 'Ramzi',
-  role: 'Full-Stack Developer / Software Engineer / Frontend Developer / Backend Developer / Mobile Developer / AI Enthusiast / Machine Learning / Data Science',
-  tagline: 'Building Software. Solving Real Problems.',
+  role: 'Software Engineer & Full-Stack Developer',
   intro:
-    "I'm a final-year IT student with hands-on software development experience, interested in building reliable applications and solving real-world problems. I'm looking forward to contributing my skills and growing as a software engineer.",
+    'I build reliable software, develop practical solutions, and turn ideas into real-world applications.',
   badge: 'Full-stack intern · Secure LabX',
-  status: 'Open to full-time roles after Jan 2027',
+  status: 'Available from 18 January 2027',
   email: 'muazramzi.123@gmail.com', 
   phone: '+60 18 9199 054', // EDIT: your real phone
   phoneLink: 'https://wa.link/wzm6bq',
@@ -26,17 +25,11 @@ export const profile = {
   formspree: 'https://formspree.io/f/xgojvozg', // contact form endpoint
 }
 
-export const heroStats = [
-  { value: 20, suffix: '+', label: 'Projects built' },
-  { value: 3, label: 'Development areas' },
-  { value: 1, label: 'Industry internship' },
-]
-
 export const facts = [
   { big: 'UTHM', small: 'FSKTM · IT (Hons)' },
   { big: 'Batu Pahat', small: 'Johor, Malaysia' },
   { big: 'EN / BM', small: 'Fluent, both' },
-  { big: 'Jan 2027', small: 'Open to full-time roles' },
+  { big: '18 Jan 2027', small: 'Available full-time' },
 ]
 
 export const education = [

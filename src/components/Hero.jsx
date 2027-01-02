@@ -1,8 +1,7 @@
 import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Eye, MessageSquare, Code2 } from 'lucide-react'
-import { profile, heroStats } from '../data.js'
-import { CountUp } from './ui.jsx'
+import { profile } from '../data.js'
 import ResumeModal from './ResumeModal.jsx'
 
 const stagger = {
@@ -66,14 +65,10 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p variants={item} className="mt-3 font-display text-[clamp(1.1rem,2.6vw,1.5rem)] font-medium">
-            Full-Stack Developer <span className="text-accent">/</span> Software Engineer
+            {profile.role}
           </motion.p>
 
-          <motion.p variants={item} className="mt-5 max-w-[480px] font-display text-[1.25rem] font-medium text-strong">
-            {profile.tagline}
-          </motion.p>
-
-          <motion.p variants={item} className="mt-3 max-w-[480px] text-[1.05rem] text-muted">
+          <motion.p variants={item} className="mt-5 max-w-[480px] text-[1.05rem] text-muted">
             {profile.intro}
           </motion.p>
 
@@ -86,16 +81,6 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.div variants={item} className="mt-10 flex flex-wrap gap-7">
-            {heroStats.map((s) => (
-              <div key={s.label} className="flex flex-col">
-                <b className="font-display text-[1.5rem] text-strong">
-                  <CountUp value={s.value} decimals={s.decimals || 0} suffix={s.suffix || ''} text={s.text} />
-                </b>
-                <span className="mt-0.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted">{s.label}</span>
-              </div>
-            ))}
-          </motion.div>
         </motion.div>
 
         <motion.div
