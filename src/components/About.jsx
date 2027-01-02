@@ -9,26 +9,16 @@ export default function About() {
         <div>
           <Reveal><span className="eyebrow">01 — About</span></Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">Building software and data-driven solutions for real-world problems.</h2>
+            <h2 className="mt-4 text-[clamp(1.9rem,4.4vw,3rem)]">About me</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-5 text-[1.05rem] text-muted">
-             I'm Muaz, a final-year IT student at UTHM. I'm currently doing my internship at Secure LabX as a full-stack developer. I started on the backend and now work on both the backend and the frontend of my project.
+              I'm an IT undergraduate at UTHM with hands-on experience in full-stack development, REST APIs, database management and software testing.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-4 text-[1.05rem] text-muted">
-              Most of what I know comes from building projects: a research monitoring system for my final-year project, an inventory system, a study planner and a few mobile apps. My work so far uses PHP, Node.js, MySQL and PostgreSQL, and I like picking up new tools and working through problems step by step.
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-4 text-[1.05rem] text-muted">
-             I'm interested in backend development, databases, software testing and data analytics, and I'm still learning how to build software that is reliable and easy to maintain.
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-4 text-[1.05rem] text-muted">
-             My internship ends on 15 January 2027. After that, I'm looking for a full-time role in software engineering, backend or database development, software testing or data analytics.
+              During my internship at Secure LabX, I progressed from backend development to independently handling full-stack development for a business application. My interests include software engineering, data analytics and applied AI.
             </p>
           </Reveal>
 
